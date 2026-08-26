@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Learning Approach for Network Traffic Classification and Forecasting</title>
+  <meta name="description" content="Intelligent Network Traffic Monitoring, Classification and Forecasting using Random Forest, LSTM, and Advanced ML Algorithms. Netlify-ready static web application.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Chart.js CDN for Interactive Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Animated Interactive Canvas Background -->
+  <canvas id="network-canvas"></canvas>
+  <div class="cyber-grid-overlay"></div>
+
+  <!-- Main Cyber Header / Navigation Bar -->
+  <header class="cyber-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand-wrapper">
+        <img src="./assets/logo.svg" alt="Cyber AI Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-title">CYBER<span class="glow-cyan">TRAFFIC</span>.AI</span>
+          <span class="brand-subtitle">ML OPERATIONS CENTER</span>
+        </div>
+      </a>
+
+      <!-- Desktop & Tablet Navigation Menu -->
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#dashboard" class="nav-link"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="#classification" class="nav-link"><i class="fas fa-shield-halved"></i> Classification</a></li>
+        <li><a href="#data-features" class="nav-link"><i class="fas fa-database"></i> Data & Features</a></li>
+        <li><a href="#algorithms" class="nav-link"><i class="fas fa-brain"></i> Algorithms</a></li>
+        <li><a href="#forecasting" class="nav-link"><i class="fas fa-chart-line"></i> Forecasting</a></li>
+        <li><a href="#performance" class="nav-link"><i class="fas fa-gauge-high"></i> Performance</a></li>
+        <li><a href="#architecture" class="nav-link"><i class="fas fa-network-wired"></i> Architecture</a></li>
+        <li><a href="#applications" class="nav-link"><i class="fas fa-cubes"></i> Applications</a></li>
+        <li><a href="#about" class="nav-link"><i class="fas fa-circle-info"></i> About</a></li>
+      </ul>
+
+      <!-- Status Indicator & Mobile Hamburger Toggle -->
+      <div style="display: flex; align-items: center; gap: 0.8rem;">
+        <span class="cyber-badge status-live" style="display: none; @media(min-width: 900px){display: inline-flex;}">NETLIFY EDGE</span>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1: HOME (HERO)
+       ========================================================================= -->
+  <section id="home" class="spa-section active">
+    <div class="container">
+      <div class="hero-wrapper">
+        <div class="hero-content">
+          <div style="margin-bottom: 1rem;">
+            <span class="cyber-badge"><i class="fas fa-atom"></i> Next-Gen Network Intelligence</span>
+          </div>
+          <h1>Machine Learning Approach for <span class="text-gradient">Network Traffic Classification</span> and Forecasting</h1>
+          <p class="hero-subtitle">"Intelligent Network Traffic Monitoring, Classification and Forecasting"</p>
+          <p class="hero-desc">
+            A comprehensive, pure client-side AI framework designed to monitor heterogeneous network flows, detect zero-day security anomalies with Random Forest classifiers, and forecast bandwidth demand using deep LSTM sequence architectures.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#dashboard" class="cyber-btn btn-primary nav-btn-link"><i class="fas fa-satellite-dish"></i> Launch Dashboard</a>
+            <a href="#classification" class="cyber-btn btn-secondary nav-btn-link"><i class="fas fa-layer-group"></i> Explore Modules</a>
+          </div>
+
+          <div class="hero-chips">
+            <div class="chip-item"><i class="fas fa-shield-virus glow-cyan"></i> 94.5% RF Accuracy</div>
+            <div class="chip-item"><i class="fas fa-wave-square glow-green"></i> LSTM Forecasting</div>
+            <div class="chip-item"><i class="fas fa-bolt glow-purple"></i> Zero Server Dependency</div>
+            <div class="chip-item"><i class="fas fa-cloud-arrow-up glow-cyan"></i> Netlify Ready</div>
+          </div>
+        </div>
+
+        <!-- Futuristic Network Radar Display -->
+        <div class="hero-visual">
+          <div class="cyber-radar-box">
+            <div class="radar-header">
+              <span class="mono" style="font-size: 0.78rem; color: var(--cyan);"><i class="fas fa-radar"></i> TRAFFIC RADAR SCANNER</span>
+              <span class="cyber-badge status-live" style="font-size: 0.68rem;">SCANNING</span>
+            </div>
+
+            <div class="radar-display">
+              <div class="radar-circle c1"></div>
+              <div class="radar-circle c2"></div>
+              <div class="radar-circle c3"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-node" style="top: 25%; left: 35%;"></div>
+              <div class="radar-node threat" style="top: 65%; left: 75%;"></div>
+              <div class="radar-node" style="top: 70%; left: 30%;"></div>
+              <div class="radar-node suspicious" style="top: 35%; left: 68%;"></div>
+              <div class="radar-node" style="top: 50%; left: 50%;"></div>
+            </div>
+
+            <div class="radar-footer">
+              <div>
+                <div class="radar-stat-label">Normal Nodes</div>
+                <div class="radar-stat-value glow-green">78%</div>
+              </div>
+              <div>
+                <div class="radar-stat-label">Suspicious</div>
+                <div class="radar-stat-value glow-purple" style="color: var(--amber);">15%</div>
+              </div>
+              <div>
+                <div class="radar-stat-label">Threats Blocked</div>
+                <div class="radar-stat-value glow-red">7%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: DASHBOARD
+       ========================================================================= -->
+  <section id="dashboard" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Real-Time Telemetry & Analytics</div>
+        <h2>Network Operations Center <span class="glow-cyan">Dashboard</span></h2>
+        <p>Real-time statistical synthesis of active packet flows, protocol distribution, behavioral threat posture, and system bandwidth load.</p>
+      </div>
+
+      <!-- Dashboard Top 6 Stat Cards -->
+      <div class="metrics-grid">
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Total Network Flows</span>
+            <i class="fas fa-network-wired metric-icon glow-cyan"></i>
+          </div>
+          <div class="metric-number glow-cyan" id="stat-total-flows">1,000</div>
+          <div class="metric-foot">
+            <span class="metric-delta pos"><i class="fas fa-arrow-trend-up"></i> +12.4%</span>
+            <span>vs baseline</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Normal Traffic</span>
+            <i class="fas fa-circle-check metric-icon glow-green"></i>
+          </div>
+          <div class="metric-number glow-green" id="stat-normal-traffic">78%</div>
+          <div class="metric-foot">
+            <span class="metric-delta pos">Benign Flow</span>
+            <span>Standard packets</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Suspicious Traffic</span>
+            <i class="fas fa-triangle-exclamation metric-icon" style="color: var(--amber);"></i>
+          </div>
+          <div class="metric-number" style="color: var(--amber);" id="stat-suspicious-traffic">15%</div>
+          <div class="metric-foot">
+            <span class="metric-delta warn">Anomaly Detected</span>
+            <span>Under heuristic review</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Malicious Traffic</span>
+            <i class="fas fa-skull-crossbones metric-icon glow-red"></i>
+          </div>
+          <div class="metric-number glow-red" id="stat-malicious-traffic">7%</div>
+          <div class="metric-foot">
+            <span class="metric-delta neg">Active Threats</span>
+            <span>Mitigation applied</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card highlight-card">
+          <div class="card-head">
+            <span class="metric-title">Classification Accuracy</span>
+            <i class="fas fa-bullseye metric-icon glow-cyan"></i>
+          </div>
+          <div class="metric-number glow-cyan" id="stat-accuracy">94.5%</div>
+          <div class="metric-foot">
+            <span class="metric-delta pos">Random Forest</span>
+            <span>Validated benchmark</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Current Network Load</span>
+            <i class="fas fa-microchip metric-icon glow-purple"></i>
+          </div>
+          <div class="metric-number glow-purple" id="stat-network-load">68%</div>
+          <div class="metric-foot">
+            <span class="metric-delta pos">Nominal State</span>
+            <span>Threshold: 85%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Charts Grid (2x2) -->
+      <div class="charts-grid-2x2">
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-chart-area glow-cyan"></i> Real-Time Traffic Volume</h3>
+              <span>Throughput telemetry over 24-hour cycle</span>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;">LIVE MBPS</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chart-traffic-volume"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-chart-pie glow-green"></i> Normal vs Suspicious vs Malicious</h3>
+              <span>Current traffic classification composition</span>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;">BREAKDOWN</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chart-traffic-distribution"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-chart-column glow-purple"></i> Protocol Distribution</h3>
+              <span>Port and transport layer traffic volume</span>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;">L4 / L7</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chart-protocol-dist"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-gauge-high glow-red"></i> Network Load & Capacity</h3>
+              <span>Utilization stress vs safety threshold</span>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;">UTILIZATION %</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chart-network-load"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Packet Log Ticker Table -->
+      <div class="glass-card live-stream-card">
+        <div class="chart-header">
+          <div class="chart-title-box">
+            <h3><i class="fas fa-terminal glow-cyan"></i> Live Packet Stream & Classification Feed</h3>
+            <span>Dynamic capture emulation with real-time heuristic inference</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="cyber-btn btn-sm" id="toggle-stream-btn"><i class="fas fa-pause"></i> Pause Feed</button>
+            <button class="cyber-btn btn-sm btn-secondary" id="clear-stream-btn"><i class="fas fa-eraser"></i> Clear</button>
+          </div>
+        </div>
+        <div class="stream-table-wrapper">
+          <table class="cyber-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Protocol</th>
+                <th>Port</th>
+                <th>Packet Size</th>
+                <th>ML Classification</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="live-packet-stream-body">
+              <tr>
+                <td class="mono">20:14:02</td>
+                <td class="mono">192.168.1.105</td>
+                <td class="mono">142.250.190.46</td>
+                <td><span class="cyber-badge" style="font-size:0.68rem; padding:0.2rem 0.5rem;">TCP (HTTPS)</span></td>
+                <td class="mono">443</td>
+                <td class="mono">850 B</td>
+                <td><span class="status-tag normal">Normal</span></td>
+                <td class="mono glow-cyan">96.2%</td>
+              </tr>
+              <tr>
+                <td class="mono">20:14:00</td>
+                <td class="mono">10.0.0.45</td>
+                <td class="mono">192.168.1.1</td>
+                <td><span class="cyber-badge" style="font-size:0.68rem; padding:0.2rem 0.5rem;">TCP</span></td>
+                <td class="mono">8080</td>
+                <td class="mono">64 B</td>
+                <td><span class="status-tag suspicious">Suspicious</span></td>
+                <td class="mono glow-cyan">87.4%</td>
+              </tr>
+              <tr>
+                <td class="mono">20:13:58</td>
+                <td class="mono">45.33.32.156</td>
+                <td class="mono">192.168.1.100</td>
+                <td><span class="cyber-badge" style="font-size:0.68rem; padding:0.2rem 0.5rem;">TCP</span></td>
+                <td class="mono">80</td>
+                <td class="mono">40 B</td>
+                <td><span class="status-tag malicious">Malicious</span></td>
+                <td class="mono glow-cyan">95.6%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: MODULE 1 – TRAFFIC CLASSIFICATION
+       ========================================================================= -->
+  <section id="classification" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Module 1 // Security Intelligence</div>
+        <h2>Traffic Classification Using <span class="glow-cyan">Machine Learning</span></h2>
+        <p>
+          Machine learning algorithms autonomously identify behavioral patterns, anomalous packet payload sizes, and connection durations within network flows. 
+          <strong>Random Forest</strong> serves as our primary classification model due to its high resilience against noisy features and ensemble voting power.
+        </p>
+      </div>
+
+      <!-- Quick Preset Buttons -->
+      <div style="margin-bottom: 1.25rem;">
+        <span class="form-label" style="display: block; margin-bottom: 0.5rem;"><i class="fas fa-wand-magic-sparkles glow-cyan"></i> Load Test Scenario Presets:</span>
+        <div class="preset-pills">
+          <button type="button" class="preset-btn" data-preset="normal_https"><i class="fas fa-lock"></i> Normal HTTPS Web Session</button>
+          <button type="button" class="preset-btn" data-preset="port_scan"><i class="fas fa-radar"></i> Suspicious Port Recon Scan</button>
+          <button type="button" class="preset-btn" data-preset="ddos_syn"><i class="fas fa-skull"></i> Malicious DDoS SYN Flood</button>
+          <button type="button" class="preset-btn" data-preset="dns_exfil"><i class="fas fa-shield-virus"></i> DNS Tunneling / Exfiltration</button>
+          <button type="button" class="preset-btn" data-preset="ssh_brute"><i class="fas fa-key"></i> SSH Auth Brute-Force</button>
+        </div>
+      </div>
+
+      <div class="classification-layout">
+        <!-- Interactive Classification Form -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.15rem;"><i class="fas fa-sliders glow-cyan"></i> Flow Feature Input Parameters</h3>
+          <form id="traffic-classify-form">
+            <div class="form-group-grid">
+              <div class="form-group">
+                <label class="form-label" for="input-src-ip">Source IP Address</label>
+                <input type="text" id="input-src-ip" class="cyber-input" value="192.168.1.105" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="input-dst-ip">Destination IP Address</label>
+                <input type="text" id="input-dst-ip" class="cyber-input" value="142.250.190.46" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-protocol">Transport Protocol</label>
+                <select id="input-protocol" class="cyber-select">
+                  <option value="TCP">TCP (Transmission Control Protocol)</option>
+                  <option value="UDP">UDP (User Datagram Protocol)</option>
+                  <option value="ICMP">ICMP (Control Message Protocol)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-port">Destination Port Number</label>
+                <input type="number" id="input-port" class="cyber-input" value="443" min="1" max="65535" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-packet-size">Average Packet Size (Bytes)</label>
+                <input type="number" id="input-packet-size" class="cyber-input" value="850" min="20" max="65535" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-flow-duration">Flow Duration (ms)</label>
+                <input type="number" id="input-flow-duration" class="cyber-input" value="120" min="1" max="1000000" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-packet-count">Total Packet Count</label>
+                <input type="number" id="input-packet-count" class="cyber-input" value="45" min="1" max="10000000" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-bytes">Bytes Transferred</label>
+                <input type="number" id="input-bytes" class="cyber-input" value="38250" min="1" max="1000000000" required>
+              </div>
+            </div>
+
+            <button type="submit" class="cyber-btn btn-primary" id="btn-classify" style="width: 100%;">
+              <i class="fas fa-microchip"></i> Classify Traffic Flow
+            </button>
+          </form>
+        </div>
+
+        <!-- Output Verdict Card -->
+        <div class="glass-card prediction-box">
+          <div class="prediction-hero-badge res-normal" id="classification-badge-container">
+            <div class="pred-verdict-title">Machine Learning Classification Verdict</div>
+            <div class="pred-verdict-value glow-green" id="classification-verdict">Normal</div>
+
+            <div class="confidence-bar-container">
+              <div class="confidence-bar-label">
+                <span>Model Confidence:</span>
+                <span class="glow-cyan" id="classification-confidence">94.5%</span>
+              </div>
+              <div class="confidence-track">
+                <div class="confidence-fill" id="classification-confidence-fill" style="width: 94.5%;"></div>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-around; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.8rem;">
+              <div>
+                <span style="font-size:0.7rem; color:var(--text-dim); text-transform:uppercase;">Threat Score</span>
+                <div class="mono" style="font-weight:700; font-size:1.1rem; color:var(--cyan);" id="classification-threat-score">12/100</div>
+              </div>
+              <div>
+                <span style="font-size:0.7rem; color:var(--text-dim); text-transform:uppercase;">Primary Algorithm</span>
+                <div class="mono" style="font-weight:700; font-size:1.1rem; color:var(--green);">Random Forest</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recommendation-card">
+            <h4><i class="fas fa-shield-heart"></i> Automated Security Recommendation:</h4>
+            <p id="classification-recommendation">Network traffic appears normal. Standard web encryption and flow metrics match expected baseline.</p>
+          </div>
+
+          <div style="background: rgba(15,23,42,0.6); padding: 0.9rem; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.05);">
+            <div style="font-size:0.72rem; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.25rem;"><i class="fas fa-code-branch"></i> Decision Logic Breakdown:</div>
+            <p style="font-size: 0.8rem; color: #cbd5e1; font-family: var(--font-mono);" id="classification-details-text">
+              Random Forest Decision: High tree consensus on benign HTTP/HTTPS/TLS flow signatures.
+            </p>
+          </div>
+
+          <div style="text-align: center;">
+            <span class="cyber-badge demo-badge"><i class="fas fa-circle-info"></i> Frontend Demonstration Logic (Zero Backend Required)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: MODULE 2 – DATA COLLECTION & FEATURE EXTRACTION
+       ========================================================================= -->
+  <section id="data-features" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Module 2 // Data Pipeline</div>
+        <h2>Data Collection and <span class="glow-cyan">Feature Extraction</span></h2>
+        <p>Capturing raw telemetry from heterogeneous network infrastructure, parsing PCAP packet streams, and extracting high-fidelity feature vectors for machine learning inference.</p>
+      </div>
+
+      <!-- Data Sources Grid -->
+      <h3 style="font-size: 1.15rem; margin-bottom: 1rem;"><i class="fas fa-server glow-cyan"></i> Supported Telemetry Data Sources</h3>
+      <div class="sources-grid">
+        <div class="glass-card source-item-card">
+          <i class="fas fa-router source-icon glow-cyan"></i>
+          <div class="source-title">Routers</div>
+          <div class="source-desc">NetFlow & IPFIX telemetry streaming</div>
+        </div>
+
+        <div class="glass-card source-item-card">
+          <i class="fas fa-network-wired source-icon glow-purple"></i>
+          <div class="source-title">Switches</div>
+          <div class="source-desc">sFlow port mirroring and flow counters</div>
+        </div>
+
+        <div class="glass-card source-item-card">
+          <i class="fas fa-shield-virus source-icon glow-red"></i>
+          <div class="source-title">Firewalls</div>
+          <div class="source-desc">Stateful connection logs & drop events</div>
+        </div>
+
+        <div class="glass-card source-item-card">
+          <i class="fas fa-file-waveform source-icon glow-green"></i>
+          <div class="source-title">PCAP Files</div>
+          <div class="source-desc">Raw packet captures from Wireshark/tcpdump</div>
+        </div>
+
+        <div class="glass-card source-item-card">
+          <i class="fas fa-file-lines source-icon glow-cyan"></i>
+          <div class="source-title">Network Logs</div>
+          <div class="source-desc">Syslog, Zeek, and Suricata JSON feeds</div>
+        </div>
+
+        <div class="glass-card source-item-card">
+          <i class="fas fa-table source-icon" style="color: var(--amber);"></i>
+          <div class="source-title">CSV Datasets</div>
+          <div class="source-desc">CIC-IDS2017 & NSL-KDD benchmark tables</div>
+        </div>
+      </div>
+
+      <!-- Extracted Features Table -->
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 1rem;"><i class="fas fa-list-check glow-cyan"></i> Primary Extracted Feature Vectors</h3>
+        <div class="stream-table-wrapper">
+          <table class="cyber-table">
+            <thead>
+              <tr>
+                <th>Feature Name</th>
+                <th>Data Type</th>
+                <th>Unit / Format</th>
+                <th>Model Importance</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono glow-cyan">Source IP</td>
+                <td>String / IP</td>
+                <td>IPv4 / IPv6</td>
+                <td><span class="status-tag normal">High</span></td>
+                <td>Originating host identifier used for source entropy analysis.</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Destination IP</td>
+                <td>String / IP</td>
+                <td>IPv4 / IPv6</td>
+                <td><span class="status-tag normal">High</span></td>
+                <td>Target host identifier to detect target concentration & lateral movement.</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Protocol</td>
+                <td>Categorical</td>
+                <td>TCP, UDP, ICMP</td>
+                <td><span class="status-tag normal">Very High</span></td>
+                <td>Layer-4 protocol type key for separating connection-oriented flows.</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Port Number</td>
+                <td>Integer</td>
+                <td>1 – 65535</td>
+                <td><span class="status-tag normal">Very High</span></td>
+                <td>Service identification (e.g. 443 HTTPS, 80 HTTP, 53 DNS, 22 SSH).</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Packet Size</td>
+                <td>Numeric</td>
+                <td>Bytes</td>
+                <td><span class="status-tag normal">High</span></td>
+                <td>Mean, min, and max payload byte sizes to spot exfiltration & fragmentation.</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Flow Duration</td>
+                <td>Numeric</td>
+                <td>Milliseconds (ms)</td>
+                <td><span class="status-tag normal">Very High</span></td>
+                <td>Total lifespan of connection session for scanning vs persistent sessions.</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Packet Count</td>
+                <td>Numeric</td>
+                <td>Packets</td>
+                <td><span class="status-tag normal">Very High</span></td>
+                <td>Total number of packets transmitted in forward and backward flow directions.</td>
+              </tr>
+              <tr>
+                <td class="mono glow-cyan">Bytes Transferred</td>
+                <td>Numeric</td>
+                <td>Total Bytes</td>
+                <td><span class="status-tag normal">High</span></td>
+                <td>Cumulative payload volume to evaluate throughput anomalies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CSV Upload Interface (FileReader API, Zero Backend) -->
+      <div class="glass-card">
+        <div class="chart-header">
+          <div class="chart-title-box">
+            <h3><i class="fas fa-file-csv glow-green"></i> Local Browser CSV Dataset Analyzer</h3>
+            <span>Processed entirely client-side in browser memory via HTML5 FileReader API</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="cyber-btn btn-sm btn-primary" id="btn-load-demo-csv"><i class="fas fa-flask"></i> Load Demo Dataset</button>
+            <button class="cyber-btn btn-sm btn-secondary" id="btn-export-sample-csv"><i class="fas fa-download"></i> Sample CSV</button>
+          </div>
+        </div>
+
+        <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+        <div class="csv-upload-dropzone" id="csv-dropzone">
+          <i class="fas fa-cloud-arrow-up upload-icon"></i>
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.4rem;">Drop your network dataset CSV here or click to browse</h4>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 1rem;">Supports CSV files with network flow records. No data is sent to any server.</p>
+          <button type="button" class="cyber-btn btn-sm"><i class="fas fa-folder-open"></i> Select CSV File</button>
+        </div>
+
+        <!-- CSV Inspection Summary Cards (Hidden initially until file parsed) -->
+        <div id="csv-results-card" style="display: none; margin-top: 1.5rem;">
+          <div class="csv-summary-stats">
+            <div class="stat-chip">
+              <div class="stat-chip-label">File Name</div>
+              <div class="stat-chip-num" style="font-size: 0.95rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" id="csv-result-filename">-</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-label">Number of Records</div>
+              <div class="stat-chip-num glow-green" id="csv-result-records">0</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-label">Available Columns</div>
+              <div class="stat-chip-num glow-cyan" id="csv-result-columns">0</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-label">Feature Status</div>
+              <div class="stat-chip-num glow-purple" id="csv-result-status">Valid</div>
+            </div>
+          </div>
+
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;"><i class="fas fa-eye glow-cyan"></i> Extracted Dataset Sample Preview:</h4>
+          <div class="stream-table-wrapper" style="max-height: 260px;">
+            <table class="cyber-table">
+              <thead id="csv-preview-thead"></thead>
+              <tbody id="csv-preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: MODULE 3 – MACHINE LEARNING ALGORITHMS
+       ========================================================================= -->
+  <section id="algorithms" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Module 3 // Model Architectures</div>
+        <h2>Machine Learning <span class="glow-cyan">Algorithms</span></h2>
+        <p>Comprehensive comparative evaluation of six machine learning classifiers benchmarked on multi-dimensional network traffic features.</p>
+      </div>
+
+      <!-- Algorithm Grid -->
+      <div class="algorithms-grid">
+        <!-- 1. Random Forest (FEATURED & HIGHLIGHTED) -->
+        <div class="glass-card algo-card featured">
+          <div class="featured-ribbon">PRIMARY MODEL</div>
+          <div>
+            <div class="algo-header">
+              <div>
+                <div class="algo-name glow-cyan"><i class="fas fa-tree"></i> Random Forest</div>
+                <span style="font-size: 0.72rem; color: var(--green);">Ensemble Decision Trees</span>
+              </div>
+              <span class="algo-badge glow-cyan">94.5% ACCURACY</span>
+            </div>
+            <p class="algo-desc">
+              <strong>"Random Forest is selected as the primary classification approach because it handles multiple network traffic features and is robust for classification."</strong>
+            </p>
+          </div>
+          <div>
+            <div class="algo-metrics-bar">
+              <div>
+                <div class="algo-metric-val glow-cyan">94.5%</div>
+                <div class="algo-metric-name">Accuracy</div>
+              </div>
+              <div>
+                <div class="algo-metric-val glow-green">0.8 ms</div>
+                <div class="algo-metric-name">Latency</div>
+              </div>
+              <div>
+                <div class="algo-metric-val glow-purple">High</div>
+                <div class="algo-metric-name">Noise Immunity</div>
+              </div>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-check-double"></i> Optimal Feature Importance</span>
+          </div>
+        </div>
+
+        <!-- 2. Decision Tree -->
+        <div class="glass-card algo-card">
+          <div>
+            <div class="algo-header">
+              <div>
+                <div class="algo-name"><i class="fas fa-sitemap glow-purple"></i> Decision Tree</div>
+                <span style="font-size: 0.72rem; color: var(--text-dim);">Single Rule Hierarchies</span>
+              </div>
+              <span class="algo-badge" style="background: rgba(139,92,246,0.15); color: #c4b5fd;">89.2% ACCURACY</span>
+            </div>
+            <p class="algo-desc">
+              Constructs an interpretable flowchart-like tree structure using Information Gain / Gini impurity. Highly transparent but susceptible to overfitting on complex multi-class traffic bursts.
+            </p>
+          </div>
+          <div>
+            <div class="algo-metrics-bar">
+              <div>
+                <div class="algo-metric-val">89.2%</div>
+                <div class="algo-metric-name">Accuracy</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">0.3 ms</div>
+                <div class="algo-metric-name">Latency</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">Moderate</div>
+                <div class="algo-metric-name">Overfit Risk</div>
+              </div>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-code"></i> Fast Rule Execution</span>
+          </div>
+        </div>
+
+        <!-- 3. Support Vector Machine (SVM) -->
+        <div class="glass-card algo-card">
+          <div>
+            <div class="algo-header">
+              <div>
+                <div class="algo-name"><i class="fas fa-vector-square glow-green"></i> SVM (RBF Kernel)</div>
+                <span style="font-size: 0.72rem; color: var(--text-dim);">Hyperplane Separation</span>
+              </div>
+              <span class="algo-badge" style="background: rgba(0,255,157,0.15); color: var(--green);">91.4% ACCURACY</span>
+            </div>
+            <p class="algo-desc">
+              Finds the maximal margin hyperplane in high-dimensional kernel space to separate attack vectors from benign flows. Highly effective on clear margin separations with low memory footprint.
+            </p>
+          </div>
+          <div>
+            <div class="algo-metrics-bar">
+              <div>
+                <div class="algo-metric-val">91.4%</div>
+                <div class="algo-metric-name">Accuracy</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">1.4 ms</div>
+                <div class="algo-metric-name">Latency</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">High</div>
+                <div class="algo-metric-name">Boundary Margin</div>
+              </div>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-shield"></i> Strong Margin Theory</span>
+          </div>
+        </div>
+
+        <!-- 4. Naive Bayes -->
+        <div class="glass-card algo-card">
+          <div>
+            <div class="algo-header">
+              <div>
+                <div class="algo-name"><i class="fas fa-percent glow-cyan"></i> Naive Bayes</div>
+                <span style="font-size: 0.72rem; color: var(--text-dim);">Probabilistic Bayes Rule</span>
+              </div>
+              <span class="algo-badge" style="background: rgba(148,163,184,0.15); color: #cbd5e1;">86.7% ACCURACY</span>
+            </div>
+            <p class="algo-desc">
+              Applies Bayes' Theorem assuming strict feature conditional independence. Ultra-fast computation suitable for wire-speed packet filtering, though assumes independent packet size & duration.
+            </p>
+          </div>
+          <div>
+            <div class="algo-metrics-bar">
+              <div>
+                <div class="algo-metric-val">86.7%</div>
+                <div class="algo-metric-name">Accuracy</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">0.1 ms</div>
+                <div class="algo-metric-name">Latency</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">Ultra-Low</div>
+                <div class="algo-metric-name">Compute Load</div>
+              </div>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-bolt"></i> Wire-Speed Throughput</span>
+          </div>
+        </div>
+
+        <!-- 5. K-Nearest Neighbors (KNN) -->
+        <div class="glass-card algo-card">
+          <div>
+            <div class="algo-header">
+              <div>
+                <div class="algo-name"><i class="fas fa-cubes-stacked glow-purple"></i> KNN (k=5)</div>
+                <span style="font-size: 0.72rem; color: var(--text-dim);">Instance-Based Metric</span>
+              </div>
+              <span class="algo-badge" style="background: rgba(255,183,3,0.15); color: var(--amber);">88.9% ACCURACY</span>
+            </div>
+            <p class="algo-desc">
+              Classifies network flows by computing Euclidean distance to nearest neighbors in feature space. Non-parametric approach that adapts well to localized attack clusters without assumptions.
+            </p>
+          </div>
+          <div>
+            <div class="algo-metrics-bar">
+              <div>
+                <div class="algo-metric-val">88.9%</div>
+                <div class="algo-metric-name">Accuracy</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">3.2 ms</div>
+                <div class="algo-metric-name">Latency</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">Medium</div>
+                <div class="algo-metric-name">Memory Demand</div>
+              </div>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-chart-scatter"></i> Cluster Recognition</span>
+          </div>
+        </div>
+
+        <!-- 6. Artificial Neural Network (ANN) -->
+        <div class="glass-card algo-card">
+          <div>
+            <div class="algo-header">
+              <div>
+                <div class="algo-name"><i class="fas fa-network-wired glow-green"></i> Deep ANN (MLP)</div>
+                <span style="font-size: 0.72rem; color: var(--text-dim);">Multi-Layer Perceptron</span>
+              </div>
+              <span class="algo-badge glow-green">93.8% ACCURACY</span>
+            </div>
+            <p class="algo-desc">
+              Deep Multi-Layer Perceptron with non-linear ReLU activations and Dropout regularization. Learns hierarchical latent representations across complex multi-flow traffic dynamics.
+            </p>
+          </div>
+          <div>
+            <div class="algo-metrics-bar">
+              <div>
+                <div class="algo-metric-val glow-green">93.8%</div>
+                <div class="algo-metric-name">Accuracy</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">1.1 ms</div>
+                <div class="algo-metric-name">Latency</div>
+              </div>
+              <div>
+                <div class="algo-metric-val">Very High</div>
+                <div class="algo-metric-name">Non-Linearity</div>
+              </div>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-brain"></i> Deep Feature Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Algorithm Accuracy Comparison Chart -->
+      <div class="glass-card">
+        <div class="chart-header">
+          <div class="chart-title-box">
+            <h3><i class="fas fa-chart-simple glow-cyan"></i> Algorithm Classification Accuracy Benchmark</h3>
+            <span>Comparative performance ranking across 6 evaluated machine learning models</span>
+          </div>
+          <span class="cyber-badge demo-badge"><i class="fas fa-circle-info"></i> Demonstration Benchmark Values</span>
+        </div>
+        <div class="chart-wrapper" style="height: 320px;">
+          <canvas id="chart-algorithm-accuracy"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: MODULE 4 – TRAFFIC FORECASTING (LSTM)
+       ========================================================================= -->
+  <section id="forecasting" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Module 4 // Predictive Time-Series</div>
+        <h2>Network Traffic <span class="glow-cyan">Forecasting</span></h2>
+        <p>
+          <strong>"Forecasting predicts future network traffic patterns using historical traffic data."</strong>
+          By leveraging sequence-to-sequence Long Short-Term Memory (LSTM) recurrent neural networks, the system anticipates bandwidth bottlenecks and dynamic traffic spikes before congestion occurs.
+        </p>
+      </div>
+
+      <!-- Forecasting Models Overview -->
+      <div class="sources-grid" style="margin-bottom: 2rem;">
+        <div class="glass-card source-item-card">
+          <i class="fas fa-chart-line source-icon" style="color: #94a3b8;"></i>
+          <div class="source-title">Linear Regression</div>
+          <div class="source-desc">Linear baseline trend extrapolation</div>
+        </div>
+        <div class="glass-card source-item-card">
+          <i class="fas fa-timeline source-icon glow-purple"></i>
+          <div class="source-title">ARIMA</div>
+          <div class="source-desc">Autoregressive Integrated Moving Average</div>
+        </div>
+        <div class="glass-card source-item-card">
+          <i class="fas fa-arrow-rotate-right source-icon" style="color: var(--amber);"></i>
+          <div class="source-title">RNN</div>
+          <div class="source-desc">Standard Recurrent Neural Network</div>
+        </div>
+        <div class="glass-card source-item-card highlight-card">
+          <i class="fas fa-brain source-icon glow-green"></i>
+          <div class="source-title glow-green">LSTM (Selected Primary)</div>
+          <div class="source-desc">Long Short-Term Memory with Gating Units</div>
+        </div>
+      </div>
+
+      <!-- Interactive Forecast Controls Bar -->
+      <div class="forecast-layout">
+        <div class="forecast-controls-bar">
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div>
+              <span class="form-label" style="display: block; margin-bottom: 0.3rem;">Forecast Horizon:</span>
+              <select id="forecast-horizon-select" class="cyber-select" style="min-width: 150px;">
+                <option value="6h">Next 6 Hours</option>
+                <option value="12h">Next 12 Hours</option>
+                <option value="24h">Next 24 Hours</option>
+              </select>
+            </div>
+            <div>
+              <span class="form-label" style="display: block; margin-bottom: 0.3rem;">Traffic Pattern Simulation:</span>
+              <select id="forecast-condition-select" class="cyber-select" style="min-width: 190px;">
+                <option value="normal">Normal Daily Cycle</option>
+                <option value="spike">Heavy Bandwidth Surge</option>
+                <option value="attack">Distributed Attack Burst</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="cyber-btn btn-primary" id="btn-generate-forecast">
+            <i class="fas fa-chart-line"></i> Forecast Traffic
+          </button>
+        </div>
+
+        <!-- Forecasting Chart Display (Actual vs Predicted) -->
+        <div class="glass-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-chart-line glow-green"></i> Actual vs LSTM Predicted Traffic Volume</h3>
+              <span>Historical ground truth throughput alongside forward-looking LSTM sequence forecasts</span>
+            </div>
+            <span class="cyber-badge" style="font-size: 0.68rem;"><i class="fas fa-circle-nodes"></i> RECURRENT GATED UNITS</span>
+          </div>
+          <div class="chart-wrapper" style="height: 360px;">
+            <canvas id="chart-traffic-forecasting"></canvas>
+          </div>
+
+          <!-- Forecasting Metrics Cards -->
+          <div class="forecast-metrics-grid">
+            <div class="forecast-metric-card glass-card">
+              <span class="stat-chip-label">Mean Absolute Error (MAE)</span>
+              <div class="stat-chip-num glow-cyan" id="metric-mae-val">2.41 MB/s</div>
+              <span style="font-size: 0.72rem; color: var(--text-dim);">Average absolute deviation</span>
+            </div>
+
+            <div class="forecast-metric-card glass-card">
+              <span class="stat-chip-label">Root Mean Square Error (RMSE)</span>
+              <div class="stat-chip-num glow-green" id="metric-rmse-val">3.18 MB/s</div>
+              <span style="font-size: 0.72rem; color: var(--text-dim);">Penalty on large variances</span>
+            </div>
+
+            <div class="forecast-metric-card glass-card">
+              <span class="stat-chip-label">Mean Absolute Percentage Error (MAPE)</span>
+              <div class="stat-chip-num glow-purple" id="metric-mape-val">4.12%</div>
+              <span style="font-size: 0.72rem; color: var(--text-dim);">Relative prediction accuracy</span>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 1.25rem;">
+            <span class="cyber-badge demo-badge"><i class="fas fa-circle-info"></i> Forecasting metrics are simulated client-side demonstration values</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 7: PERFORMANCE EVALUATION
+       ========================================================================= -->
+  <section id="performance" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Rigorous Validation</div>
+        <h2>Performance <span class="glow-cyan">Evaluation</span></h2>
+        <p>Comprehensive statistical evaluation matrix measuring classification precision, recall, confusion distributions, and time-series forecasting errors.</p>
+      </div>
+
+      <!-- Classification & Forecasting Metric Cards -->
+      <div class="metrics-grid" style="margin-bottom: 2rem;">
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Accuracy</span>
+            <i class="fas fa-bullseye metric-icon glow-cyan"></i>
+          </div>
+          <div class="metric-number glow-cyan">94.5%</div>
+          <div class="metric-foot">Overall correct predictions</div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Precision</span>
+            <i class="fas fa-crosshairs metric-icon glow-green"></i>
+          </div>
+          <div class="metric-number glow-green">93.8%</div>
+          <div class="metric-foot">Low false positive rate</div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">Recall</span>
+            <i class="fas fa-magnifying-glass-chart metric-icon glow-purple"></i>
+          </div>
+          <div class="metric-number glow-purple">95.2%</div>
+          <div class="metric-foot">High threat detection coverage</div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="card-head">
+            <span class="metric-title">F1 Score</span>
+            <i class="fas fa-scale-balanced metric-icon glow-cyan"></i>
+          </div>
+          <div class="metric-number glow-cyan">94.5%</div>
+          <div class="metric-foot">Harmonic mean balance</div>
+        </div>
+      </div>
+
+      <!-- Performance Grid (Confusion Matrix & Radar Chart) -->
+      <div class="performance-grid">
+        <!-- Interactive Confusion Matrix -->
+        <div class="glass-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-table-cells glow-cyan"></i> Confusion Matrix (Multi-Class)</h3>
+              <span>Actual vs Predicted Class Distribution on 1,000 Sample Test Flows</span>
+            </div>
+          </div>
+
+          <div class="confusion-matrix-box">
+            <div></div>
+            <div class="matrix-header glow-green">Pred Normal</div>
+            <div class="matrix-header" style="color: var(--amber);">Pred Suspicious</div>
+            <div class="matrix-header glow-red">Pred Malicious</div>
+
+            <div class="matrix-header glow-green" style="text-align: right; display: flex; align-items: center; justify-content: flex-end;">Act Normal</div>
+            <div class="matrix-cell tp">
+              <div class="matrix-cell-val glow-green">742</div>
+              <div class="matrix-cell-sub">True Normal (95.1%)</div>
+            </div>
+            <div class="matrix-cell fp">
+              <div class="matrix-cell-val" style="color: var(--amber);">28</div>
+              <div class="matrix-cell-sub">Mistaken Suspicious</div>
+            </div>
+            <div class="matrix-cell fn">
+              <div class="matrix-cell-val glow-red">10</div>
+              <div class="matrix-cell-sub">Mistaken Malicious</div>
+            </div>
+
+            <div class="matrix-header" style="color: var(--amber); text-align: right; display: flex; align-items: center; justify-content: flex-end;">Act Suspicious</div>
+            <div class="matrix-cell fp">
+              <div class="matrix-cell-val" style="color: var(--amber);">14</div>
+              <div class="matrix-cell-sub">Mistaken Normal</div>
+            </div>
+            <div class="matrix-cell tp">
+              <div class="matrix-cell-val glow-green">128</div>
+              <div class="matrix-cell-sub">True Suspicious (85.3%)</div>
+            </div>
+            <div class="matrix-cell fn">
+              <div class="matrix-cell-val glow-red">8</div>
+              <div class="matrix-cell-sub">Mistaken Malicious</div>
+            </div>
+
+            <div class="matrix-header glow-red" style="text-align: right; display: flex; align-items: center; justify-content: flex-end;">Act Malicious</div>
+            <div class="matrix-cell fn">
+              <div class="matrix-cell-val glow-red">2</div>
+              <div class="matrix-cell-sub">False Normal</div>
+            </div>
+            <div class="matrix-cell fp">
+              <div class="matrix-cell-val" style="color: var(--amber);">3</div>
+              <div class="matrix-cell-sub">False Suspicious</div>
+            </div>
+            <div class="matrix-cell tp">
+              <div class="matrix-cell-val glow-green">65</div>
+              <div class="matrix-cell-sub">True Malicious (92.8%)</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; font-size: 0.8rem; color: var(--text-muted);">
+            <i class="fas fa-circle-check glow-green"></i> <strong>Key Insight:</strong> 92.8% of malicious packets were correctly isolated with minimal false alarms (0.2% False Normal leakage).
+          </div>
+        </div>
+
+        <!-- Radar Multi-Metric Comparison -->
+        <div class="glass-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h3><i class="fas fa-radar glow-purple"></i> Multi-Metric Model Comparison Radar</h3>
+              <span>Random Forest vs Support Vector Machine (SVM)</span>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chart-performance-radar"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 8: SYSTEM ARCHITECTURE PIPELINE
+       ========================================================================= -->
+  <section id="architecture" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">End-to-End Pipeline</div>
+        <h2>System <span class="glow-cyan">Architecture</span></h2>
+        <p>Complete data lifecycle flow from raw network capture through feature engineering, machine learning inference, and operational telemetry dashboards.</p>
+      </div>
+
+      <div class="architecture-flow">
+        <!-- Step 1 -->
+        <div class="flow-step-card">
+          <div class="step-num-badge">01</div>
+          <div>
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--cyan);"><i class="fas fa-server"></i> Network Devices Layer</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Physical & virtual routers, enterprise switches, next-gen firewalls, wireless access points, and cloud VPC gateway tap devices.</p>
+          </div>
+          <span class="cyber-badge" style="font-size: 0.7rem;">INGESTION</span>
+        </div>
+
+        <div class="step-arrow-connector"><i class="fas fa-angles-down"></i></div>
+
+        <!-- Step 2 -->
+        <div class="flow-step-card">
+          <div class="step-num-badge">02</div>
+          <div>
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--cyan);"><i class="fas fa-layer-group"></i> Traffic Data Collection</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Wire-speed packet sniffing via libpcap, PCAP log parsing, NetFlow v9/IPFIX flow aggregation, and telemetry buffering.</p>
+          </div>
+          <span class="cyber-badge" style="font-size: 0.7rem;">COLLECTION</span>
+        </div>
+
+        <div class="step-arrow-connector"><i class="fas fa-angles-down"></i></div>
+
+        <!-- Step 3 -->
+        <div class="flow-step-card">
+          <div class="step-num-badge">03</div>
+          <div>
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--cyan);"><i class="fas fa-filter"></i> Data Preprocessing</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Timestamp alignment, missing value interpolation, IP anonymization, categorical one-hot encoding, and min-max feature scaling.</p>
+          </div>
+          <span class="cyber-badge" style="font-size: 0.7rem;">PREPROCESSING</span>
+        </div>
+
+        <div class="step-arrow-connector"><i class="fas fa-angles-down"></i></div>
+
+        <!-- Step 4 -->
+        <div class="flow-step-card">
+          <div class="step-num-badge">04</div>
+          <div>
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--cyan);"><i class="fas fa-sliders"></i> Feature Extraction</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Statistical flow computation: inter-arrival packet times, byte rates, flow duration, protocol entropy, and payload size distributions.</p>
+          </div>
+          <span class="cyber-badge" style="font-size: 0.7rem;">ENGINEERING</span>
+        </div>
+
+        <div class="step-arrow-connector"><i class="fas fa-angles-down"></i></div>
+
+        <!-- Step 5 (ML ENGINE) -->
+        <div class="flow-step-card highlight-card" style="border-color: var(--cyan); background: rgba(0, 240, 255, 0.06);">
+          <div class="step-num-badge" style="background: var(--cyan); color: #020617;">05</div>
+          <div>
+            <h4 style="font-size: 1.15rem; margin-bottom: 0.35rem; color: #fff;">
+              <i class="fas fa-brain glow-cyan"></i> Machine Learning Engine
+            </h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem;">
+              <div style="background: rgba(15,23,42,0.8); padding: 0.75rem; border-radius: var(--radius-sm); border-left: 3px solid var(--cyan);">
+                <strong class="glow-cyan" style="font-size: 0.85rem;"><i class="fas fa-shield-halved"></i> Random Forest Classification</strong>
+                <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.2rem;">Multi-class categorization into Normal, Suspicious, or Malicious traffic flows.</p>
+              </div>
+              <div style="background: rgba(15,23,42,0.8); padding: 0.75rem; border-radius: var(--radius-sm); border-left: 3px solid var(--green);">
+                <strong class="glow-green" style="font-size: 0.85rem;"><i class="fas fa-chart-line"></i> LSTM Traffic Forecasting</strong>
+                <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.2rem;">Recurrent sequence model predicting bandwidth utilization & congestion trends.</p>
+              </div>
+            </div>
+          </div>
+          <span class="cyber-badge glow-cyan" style="border-color: var(--cyan);">CORE ENGINE</span>
+        </div>
+
+        <div class="step-arrow-connector"><i class="fas fa-angles-down"></i></div>
+
+        <!-- Step 6 -->
+        <div class="flow-step-card">
+          <div class="step-num-badge">06</div>
+          <div>
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--cyan);"><i class="fas fa-square-poll-vertical"></i> Performance Evaluation</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Real-time metric scoring: Confusion matrix calculations, ROC-AUC validation, and loss curve monitoring.</p>
+          </div>
+          <span class="cyber-badge" style="font-size: 0.7rem;">EVALUATION</span>
+        </div>
+
+        <div class="step-arrow-connector"><i class="fas fa-angles-down"></i></div>
+
+        <!-- Step 7 -->
+        <div class="flow-step-card">
+          <div class="step-num-badge">07</div>
+          <div>
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--cyan);"><i class="fas fa-desktop"></i> Network Monitoring Dashboard</h4>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Interactive Operations Center rendering telemetry, instant alert dispatching, and automated firewall ACL rule generation.</p>
+          </div>
+          <span class="cyber-badge status-live" style="font-size: 0.7rem;">OPERATIONAL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 9: ADVANTAGES & CHALLENGES
+       ========================================================================= -->
+  <section id="advantages-challenges" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Strategic Analysis</div>
+        <h2>Advantages & <span class="glow-cyan">Challenges</span></h2>
+        <p>A balanced evaluation of deploying machine learning for automated network traffic classification and forecasting in production environments.</p>
+      </div>
+
+      <div class="adv-chal-grid">
+        <!-- Key Advantages -->
+        <div class="glass-card">
+          <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem; color: var(--green);">
+            <i class="fas fa-circle-check adv-icon"></i> Key Advantages
+          </h3>
+
+          <div class="pro-item">
+            <i class="fas fa-bullseye adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">High Classification Accuracy</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Ensemble methods achieve >94% detection rate across subtle, polymorphic threat patterns.</p>
+            </div>
+          </div>
+
+          <div class="pro-item">
+            <i class="fas fa-bolt adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Faster Anomaly Detection</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Sub-millisecond inference identifies zero-day reconnaissance before lateral infection spreads.</p>
+            </div>
+          </div>
+
+          <div class="pro-item">
+            <i class="fas fa-robot adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Reduced Manual Effort</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Eliminates thousands of manual firewall log inspections for security operations engineers.</p>
+            </div>
+          </div>
+
+          <div class="pro-item">
+            <i class="fas fa-sliders adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Better Resource Utilization</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Predictive LSTM traffic forecasting enables dynamic bandwidth provisioning and link balancing.</p>
+            </div>
+          </div>
+
+          <div class="pro-item">
+            <i class="fas fa-shield-halved adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Enhanced Cybersecurity</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Proactive detection of encrypted threats without intrusive deep packet inspection (DPI).</p>
+            </div>
+          </div>
+
+          <div class="pro-item">
+            <i class="fas fa-clock adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Real-Time Decision Making</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Automates instant quarantine triggers and dynamic rate-limiting at software-defined edge nodes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practical Challenges -->
+        <div class="glass-card">
+          <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem; color: var(--amber);">
+            <i class="fas fa-triangle-exclamation chal-icon"></i> Production Challenges
+          </h3>
+
+          <div class="con-item">
+            <i class="fas fa-database chal-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Large-Scale Datasets</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Gigabit backbones produce petabytes of flow logs daily, requiring distributed streaming pipelines.</p>
+            </div>
+          </div>
+
+          <div class="con-item">
+            <i class="fas fa-shuffle chal-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Dynamic Traffic Behavior</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Concept drift in user habits, new streaming protocols, and OS updates degrade stale models.</p>
+            </div>
+          </div>
+
+          <div class="con-item">
+            <i class="fas fa-user-shield chal-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Privacy Concerns</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Regulatory compliance (GDPR/HIPAA) limits raw payload storage and mandates IP anonymization.</p>
+            </div>
+          </div>
+
+          <div class="con-item">
+            <i class="fas fa-microchip chal-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">High Computational Cost</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Training deep neural architectures (LSTM/ANN) demands GPU acceleration and memory overhead.</p>
+            </div>
+          </div>
+
+          <div class="con-item">
+            <i class="fas fa-filter-circle-dollar chal-icon"></i>
+            <div>
+              <strong style="font-size: 0.92rem; color: #fff;">Requirement for Quality Training Data</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Severe class imbalance (99% normal vs 1% attacks) requires advanced SMOTE/focal loss tuning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 10: APPLICATIONS & FUTURE SCOPE
+       ========================================================================= -->
+  <section id="applications" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Real-World Impact & Horizons</div>
+        <h2>Applications & <span class="glow-cyan">Future Scope</span></h2>
+        <p>Deployment landscape across modern digital infrastructure and emerging next-generation autonomous networking paradigms.</p>
+      </div>
+
+      <!-- Real-World Applications -->
+      <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;"><i class="fas fa-cubes glow-cyan"></i> Real-World Deployment Domains</h3>
+      <div class="app-scope-grid" style="margin-bottom: 3rem;">
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-building glow-cyan"></i> Enterprise Network Management</h4>
+          <p>End-to-end LAN/WAN monitoring, automated SLA enforcement, and application prioritization.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-cloud glow-purple"></i> Cloud Computing Infrastructure</h4>
+          <p>Multi-tenant VPC bandwidth isolation, microservices mesh anomaly detection, and egress billing optimization.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-city glow-green"></i> Smart Cities Infrastructure</h4>
+          <p>Traffic sensor telemetry routing, municipal IoT mesh resilience, and emergency services network QoS.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-satellite-dish" style="color: var(--amber);"></i> Internet of Things (IoT)</h4>
+          <p>Lightweight edge intrusion detection safeguarding smart meters, industrial SCADA, and healthcare devices.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-server glow-cyan"></i> Hyperscale Data Centers</h4>
+          <p>Spine-leaf fabric congestion mitigation, elephant flow identification, and dynamic path routing.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-shield-halved glow-red"></i> Intrusion Detection Systems</h4>
+          <p>Next-gen behavioral NIDS integrating AI with existing Snort/Suricata rule engines.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4><i class="fas fa-tower-broadcast glow-purple"></i> 5G and 6G Networks</h4>
+          <p>Network slicing intelligence, ultra-reliable low-latency communication (URLLC), and beamforming analytics.</p>
+        </div>
+      </div>
+
+      <!-- Future Scope -->
+      <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;"><i class="fas fa-sparkles glow-green"></i> Emerging Research & Future Scope</h3>
+      <div class="app-scope-grid">
+        <div class="feature-pill-card">
+          <h4 class="glow-cyan"><i class="fas fa-code-compare"></i> Explainable AI (XAI)</h4>
+          <p>SHAP and LIME integration providing human-readable explanations for AI firewall decisions.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 class="glow-green"><i class="fas fa-brain"></i> Deep Learning Traffic Analytics</h4>
+          <p>Graph Neural Networks (GNNs) capturing topological inter-packet dependencies in real time.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 class="glow-purple"><i class="fas fa-microchip"></i> Edge AI Deployment</h4>
+          <p>TinyML quantization running micro-classifiers directly on smart NICs and embedded router chips.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 style="color: var(--amber);"><i class="fas fa-diagram-project"></i> Federated Learning</h4>
+          <p>Decentralized model training across multi-vendor networks without sharing proprietary raw traffic data.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 class="glow-cyan"><i class="fas fa-heart-pulse"></i> AI-Driven Self-Healing Networks</h4>
+          <p>Closed-loop autonomous network reconfiguration and automated mitigation of packet loss.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 class="glow-green"><i class="fas fa-arrows-split-up-and-left"></i> Autonomous Network Management</h4>
+          <p>Intent-based networking translating natural language operational goals into optimal routing policies.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 class="glow-purple"><i class="fas fa-gears"></i> Intelligent Resource Optimization</h4>
+          <p>Dynamic AI energy conservation powering down under-utilized optical transceivers during low traffic hours.</p>
+        </div>
+
+        <div class="feature-pill-card">
+          <h4 style="color: var(--amber);"><i class="fas fa-signal"></i> AI-Enabled 6G Communication Networks</h4>
+          <p>Terahertz band spectrum management and real-time sub-millisecond AI scheduling for spatial networks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 11: ABOUT & PROJECT METADATA
+       ========================================================================= -->
+  <section id="about" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Academic & Technical Summary</div>
+        <h2>About The <span class="glow-cyan">Project</span></h2>
+        <p>Project documentation, benchmark dataset citations, methodology specifications, and Netlify deployment credentials.</p>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.85rem;"><i class="fas fa-graduation-cap glow-cyan"></i> Project Abstract</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1rem;">
+          Modern computer networks face surging bandwidth demands and increasingly sophisticated cyber-attacks. Traditional signature-based detection systems struggle to keep pace with zero-day attacks and encrypted payloads. 
+          This project proposes a unified Machine Learning framework combining <strong>Random Forest Classification</strong> (achieving 94.5% detection accuracy on multi-attribute flows) with <strong>LSTM Time-Series Forecasting</strong> (MAE: 2.41 MB/s) to enable proactive, intelligent, and autonomous network operations.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+          <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--cyan);">
+            <strong style="color: #fff; font-size: 0.85rem;">Benchmark Datasets:</strong>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">CIC-IDS2017 (Canadian Institute for Cybersecurity), NSL-KDD, and CAIDA Internet Traffic Traces.</p>
+          </div>
+
+          <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--green);">
+            <strong style="color: #fff; font-size: 0.85rem;">Architecture Type:</strong>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Pure Client-Side Static Single Page Application (HTML5, CSS3, JavaScript, Chart.js).</p>
+          </div>
+
+          <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--purple);">
+            <strong style="color: #fff; font-size: 0.85rem;">Deployment Target:</strong>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Netlify Edge Global CDN (Zero Server, Zero Python/Node/PHP/DB dependencies).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Netlify Deployment Verification Checklist -->
+      <div class="glass-card">
+        <h3 style="font-size: 1.15rem; margin-bottom: 1rem;"><i class="fas fa-circle-check glow-green"></i> Netlify Production Readiness Verification</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem;">
+          <div class="pro-item" style="margin-bottom: 0;">
+            <i class="fas fa-check adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.85rem; color: #fff;">Root Directory Placement:</strong>
+              <div class="mono" style="font-size: 0.75rem; color: var(--cyan);">index.html, style.css, script.js in root</div>
+            </div>
+          </div>
+
+          <div class="pro-item" style="margin-bottom: 0;">
+            <i class="fas fa-check adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.85rem; color: #fff;">SPA Redirects Rule:</strong>
+              <div class="mono" style="font-size: 0.75rem; color: var(--cyan);">_redirects: /* /index.html 200</div>
+            </div>
+          </div>
+
+          <div class="pro-item" style="margin-bottom: 0;">
+            <i class="fas fa-check adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.85rem; color: #fff;">Relative Asset Links:</strong>
+              <div class="mono" style="font-size: 0.75rem; color: var(--cyan);">./style.css, ./script.js, ./assets/logo.svg</div>
+            </div>
+          </div>
+
+          <div class="pro-item" style="margin-bottom: 0;">
+            <i class="fas fa-check adv-icon"></i>
+            <div>
+              <strong style="font-size: 0.85rem; color: #fff;">Zero Server Dependency:</strong>
+              <div class="mono" style="font-size: 0.75rem; color: var(--cyan);">No Python/PHP/Node.js/Database required</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="cyber-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <img src="./assets/logo.svg" alt="Cyber AI Logo" style="width: 32px; height: 32px;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0;">CYBER<span class="glow-cyan">TRAFFIC</span>.AI</h3>
+          </div>
+          <p>
+            Machine Learning Approach for Network Traffic Classification and Forecasting. An intelligent cybersecurity and bandwidth forecasting platform built for modern academic and enterprise research.
+          </p>
+          <div style="margin-top: 1rem;">
+            <span class="cyber-badge status-live"><i class="fas fa-cloud-check"></i> Netlify Edge Ready</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Core Modules</h4>
+          <ul class="footer-links">
+            <li><a href="#dashboard" class="nav-link"><i class="fas fa-gauge"></i> Operations Dashboard</a></li>
+            <li><a href="#classification" class="nav-link"><i class="fas fa-shield"></i> Traffic Classification</a></li>
+            <li><a href="#data-features" class="nav-link"><i class="fas fa-database"></i> Data & Features</a></li>
+            <li><a href="#algorithms" class="nav-link"><i class="fas fa-brain"></i> ML Algorithms</a></li>
+            <li><a href="#forecasting" class="nav-link"><i class="fas fa-chart-line"></i> LSTM Forecasting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>System Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#performance" class="nav-link"><i class="fas fa-chart-pie"></i> Performance Evaluation</a></li>
+            <li><a href="#architecture" class="nav-link"><i class="fas fa-network-wired"></i> System Architecture</a></li>
+            <li><a href="#advantages-challenges" class="nav-link"><i class="fas fa-scale-balanced"></i> Advantages & Challenges</a></li>
+            <li><a href="#applications" class="nav-link"><i class="fas fa-cubes"></i> Applications & Scope</a></li>
+            <li><a href="#about" class="nav-link"><i class="fas fa-circle-info"></i> Project About</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Machine Learning Approach for Network Traffic Classification and Forecasting.
+        </div>
+        <div class="mono" style="font-size: 0.75rem;">
+          Deploy Target: <span class="glow-cyan">https://your-site-name.netlify.app/</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="./script.js"></script>
+</body>
+</html>
